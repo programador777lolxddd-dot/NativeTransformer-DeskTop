@@ -64,8 +64,8 @@ jobs:
         run: |
           mapfile -d '' files < <(find installers -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.deb' -o -name '*.rpm' \) -print0)
           test "${#files[@]}" -gt 0
-          if gh release view v1.0.1 >/dev/null 2>&1; then
+          if gh release view v1.0.2 >/dev/null 2>&1; then
             echo "Release already exists; preserving published assets."
           else
-            gh release create v1.0.1 "${files[@]}" --target "$GITHUB_SHA" --title "NativeTransformer Desktop v1.0.1" --notes "Improved Windows installer branding and native application icons."
+            gh release create v1.0.2 "${files[@]}" --target "$GITHUB_SHA" --title "NativeTransformer Desktop v1.0.2" --notes "Matching NSIS and MSI installer branding and native application icons."
           fi
