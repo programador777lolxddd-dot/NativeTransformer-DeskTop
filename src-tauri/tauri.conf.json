@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NativeTransformer Desktop",
+  "version": "1.0.0",
+  "identifier": "top.pxio.nativetransformer",
+  "build": {
+    "frontendDist": [
+      "../NativeTransformer.html"
+    ]
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "NativeTransformer Desktop",
+        "url": "NativeTransformer.html",
+        "width": 1100,
+        "height": 760,
+        "minWidth": 640,
+        "minHeight": 480
+      }
+    ],
+    "security": {
+      "capabilities": []
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}
