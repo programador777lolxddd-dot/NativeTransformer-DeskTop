@@ -1,0 +1,44 @@
+name: COPR source RPM
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - native-transformer.spec
+      - .github/workflows/copr-source.yml
+permissions:
+  contents: write
+jobs:
+  srpm:
+    runs-on: ubuntu-latest
+    container: fedora:45
+    steps:
+      - run: dnf -y install git cargo rust rpm-build tar gzip curl gh
+      - uses: actions/checkout@v4
+      - name: Prepare sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(awk '/^Version:/ {print $2}' native-transformer.spec)
+          mkdir -p ~/rpmbuild/SOURCES
+          curl -fL "https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/v${version}.tar.gz" -o ~/rpmbuild/SOURCES/v${version}.tar.gz
+          tar -xf ~/rpmbuild/SOURCES/v${version}.tar.gz
+          cd NativeTransformer-DeskTop-${version}/src-tauri
+          mkdir -p .cargo
+          cargo generate-lockfile
+          cargo vendor --locked vendor > .cargo/config.toml
+          tar -czf ~/rpmbuild/SOURCES/native-transformer-${version}-vendor.tar.gz vendor .cargo Cargo.lock
+      - name: Build source RPM
+        run: rpmbuild -bs native-transformer.spec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NativeTransformer-COPR-SRPM
+          path: /github/home/rpmbuild/SRPMS/*.src.rpm
+          if-no-files-found: error
+      - name: Publish source RPM
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          version=$(awk '/^Version:/ {print $2}' native-transformer.spec)
+          gh release upload "v${version}" ~/rpmbuild/SRPMS/*.src.rpm native-transformer.spec
