@@ -37,6 +37,18 @@
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.ico"
-    ]
+    ],
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "icons/installer-header.bmp",
+        "sidebarImage": "icons/installer-sidebar.bmp",
+        "displayLanguageSelector": false,
+        "languages": [
+          "Spanish",
+          "English"
+        ]
+      }
+    }
   }
 }
